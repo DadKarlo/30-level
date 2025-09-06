@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux'
 import './BookForm.css'
 import { createBookWithID, fetchBook } from '../../redux/slices/filterSlice'
 import axios from 'axios'
+import { setError } from '../../redux/slices/errorSlice'
 import { v4 as uuidv4 } from 'uuid'
 import { addBook } from '../../redux/books/actionCreators'
 
@@ -26,6 +27,8 @@ const BookForm = () => {
 
 			setAuthor('')
 			setTitle('')
+		} else {
+			dispatch(setError('Error: заполни все данные'))
 		}
 	}
 
