@@ -33,7 +33,7 @@ const BookForm = () => {
 	}
 
 	const handleAddBookAPI = () => {
-		dispatch(fetchBook())
+		dispatch(fetchBook('http://localhost:4000/random-book'))
 	}
 
 	// const handleAddBookAPI = async () => {

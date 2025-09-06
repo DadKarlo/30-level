@@ -1,16 +1,16 @@
-// import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-// import axios from 'axios'
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
+import axios from 'axios'
 
-// const initialState = []
+const initialState = []
 
-// const booksSlice = createSlice({
-// 	name: 'books',
-// 	initialState,
-// 	reducers: {},
-// })
+const booksSlice = createSlice({
+	name: 'books',
+	initialState,
+	reducers: {},
+})
 
-// export const {} = booksSlice.actions
+export const {} = booksSlice.actions
 
-// export const selectBooksMsg = (state) => state.books //name: 'error'
+export const selectBooksMsg = (state) => state.books //name: 'books'
 
-// export default booksSlice.reducer
+export default booksSlice.reducer

@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import axios from 'axios'
+import { setError } from './errorSlice'
 import { v4 as uuidv4 } from 'uuid'
 
 const initialState = {
@@ -14,10 +15,19 @@ export const createBookWithID = (book) => {
 	}
 }
 
-export const fetchBook = createAsyncThunk('fetchBook', async () => {
-	const res = await axios.get('http://localhost:4000/random-book')
-	return res.data
-})
+export const fetchBook = createAsyncThunk(
+	'fetchBook',
+	async (url, thunkAPI) => {
+		try {
+			const res = await axios.get(url)
+			return res.data
+		} catch (error) {
+			thunkAPI.dispatch(setError(error.message))
+			//thunkAPI.dispatch(setError('Ошибка сети!'))
+			//throw error //if exyraReduser:
+		}
+	}
+)
 
 const filterSlice = createSlice({
 	name: 'filter',
